@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<a th:href="@{/projects}">Quay về </a>
+
+<form th:action="@{/projects}" method="post" th:object="${projects}">
+    <div th:if="${projects.id != null}">
+
+        <input th:field="*{id}" type="hidden">
+    </div>
+        <div>
+            <label>name</label>
+            <input th:field="*{name}">
+        </div>
+    <div>
+        <label>description</label>
+        <input th:field="*{description}">
+    </div>
+    <div>
+        <label>startDate</label>
+        <input th:field="*{startDate}" type="date">
+    </div>
+    <div>
+        <label>dueDate</label>
+        <input th:field="*{dueDate}" type="date">
+    </div>
+    <div>
+        <label>budget</label>
+        <input th:field="*{budget}" type="number">
+    </div>
+    <button type="submit">
+Save
+    </button>
+</form>
+</body>
+</html>

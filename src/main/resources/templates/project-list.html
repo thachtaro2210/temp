@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ADMIN</title>
+</head>
+<body>
+        <h3>Xin chao day la du an</h3>
+        <p>Chào <span th:text="${name}"></span>, bạn có vai trò là  <span th:text="${roleName}"></span></p>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Đăng xuất</button>
+</form>
+<div th:if="${roleName.contains('ADMIN')}">
+
+    <a th:href="@{/projects/form}">Tao new project</a>
+</div>
+
+<div>
+    <h4>Tìm kiếm theo tên, mô tả hoặc giá</h4>
+    <form th:action="@{/projects}" method="get">
+        <input type="text" name="search" th:value="${searchKeyword}" placeholder="Nhập tên, mô tả hoặc giá...">
+        <button type="submit">Tìm kiếm</button>
+        <a th:href="@{/projects}">Xóa bộ lọc</a>
+    </form>
+</div>
+
+<div th:if="${#lists.isEmpty(projects)}">
+    <p style="color: red; font-weight: bold;">Không tìm thấy dự án nào phù hợp với từ khóa tìm kiếm!</p>
+</div>
+
+<div th:if="${!#lists.isEmpty(projects)}">
+    <table border="1" width="80%">
+        <tr>
+            <div th:if="${roleName.contains('ADMIN')}">
+            <th>id</th>
+            </div>
+            <th>name</th>
+            <th>description</th>
+            <th>startDate</th>
+            <th>dueDate</th>
+            <th>budget</th>
+            <div th:if="${roleName.contains('ADMIN')}">
+            <th>action</th>
+            </div>
+        </tr>
+        <tr th:each="p:${projects}">
+            <div th:if="${roleName.contains('ADMIN')}">
+            <th th:text="${p.id}"></th>
+            </div>
+            <th th:text="${p.name}"></th>
+            <th th:text="${p.description}"></th>
+            <th th:text="${p.startDate}"></th>
+            <th th:text="${p.dueDate}"></th>
+            <th th:text="${p.budget}"></th>
+            <div th:if="${roleName.contains('ADMIN')}">
+            <th>
+                <a th:href="@{/projects/form(id=${p.id})}">Update</a>
+                <form th:action="@{projects/delete/{id}(id=${p.id})}" method="post">
+                    <button type="submit">Xoa</button>
+                </form>
+            </th>
+            </div>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
